@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { whatsappURL } from './utils.js';
 import { initNav } from './nav.js';
+import { initHero } from './hero.js';
 import { initPhotos } from './images.js';
 import { initGallery } from './lightbox.js';
 import { initCalendar } from './calendar.js';
@@ -28,6 +29,7 @@ function setCurrentYear() {
 bindWhatsApp();
 setCurrentYear();
 initNav();
+initHero();
 initPhotos();
 initGallery();
 initCalendar(document.querySelector('[data-calendar]'));

@@ -1,444 +1,683 @@
-<!DOCTYPE html>
-<html lang="es-MX">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rancho La Chula | Salón campestre para eventos</title>
-  <meta name="description" content="Salón campestre para eventos sociales con capacidad de hasta 400 personas. Palapa, jardín, cocina, estacionamiento privado y más. Consulta disponibilidad por WhatsApp.">
-  <meta name="theme-color" content="#FAF5F2">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
-  @vite(['resources/css/styles.css', 'resources/js/main.js'])
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rancho La Chula — Salón Campestre para Eventos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#882D15',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A8442A',
+        'light-on-primary-container': '#FFD9CF',
+        'light-secondary': '#2D6953',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B1F0D4',
+        'light-on-secondary-container': '#336F59',
+        'light-tertiary': '#005461',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006E7F',
+        'light-on-tertiary-container': '#A3EDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#231917',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EAD6D1',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1ED',
+        'light-surface-container': '#FEE9E5',
+        'light-surface-container-high': '#F8E4DF',
+        'light-surface-container-highest': '#F2DED9',
+        'light-on-surface': '#231917',
+        'light-surface-variant': '#FADCD5',
+        'light-on-surface-variant': '#56423D',
+        'light-outline': '#8A726C',
+        'light-outline-variant': '#DDC0B9',
+        'light-inverse-surface': '#3A2E2B',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A2',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A2',
+        'dark-on-primary': '#611200',
+        'dark-primary-container': '#A8442A',
+        'dark-on-primary-container': '#FFD9CF',
+        'dark-secondary': '#96D3B8',
+        'dark-on-secondary': '#003828',
+        'dark-secondary-container': '#0F513C',
+        'dark-on-secondary-container': '#85C2A7',
+        'dark-tertiary': '#82D2E5',
+        'dark-on-tertiary': '#00363F',
+        'dark-tertiary-container': '#006E7F',
+        'dark-on-tertiary-container': '#A3EDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110F',
+        'dark-on-background': '#F2DED9',
+        'dark-surface': '#1B110F',
+        'dark-surface-dim': '#1B110F',
+        'dark-surface-bright': '#433633',
+        'dark-surface-container-lowest': '#150C0A',
+        'dark-surface-container-low': '#231917',
+        'dark-surface-container': '#281D1A',
+        'dark-surface-container-high': '#332725',
+        'dark-surface-container-highest': '#3E322F',
+        'dark-on-surface': '#F2DED9',
+        'dark-surface-variant': '#56423D',
+        'dark-on-surface-variant': '#DDC0B9',
+        'dark-outline': '#A58B85',
+        'dark-outline-variant': '#56423D',
+        'dark-inverse-surface': '#F2DED9',
+        'dark-inverse-on-surface': '#3A2E2B',
+        'dark-inverse-primary': '#A13F25',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .hero-track {
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-  <!-- Íconos (sprite SVG) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-    <symbol id="i-arch" viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10M2 21h20M9 21v-6a3 3 0 0 1 6 0v6"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2a1 1 0 0 0 1-1v-3a2 2 0 0 0-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3A3 3 0 0 0 12 7H5a1.4 1.4 0 0 0-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4a1 1 0 0 0 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="m19 15 .7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
-    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20M2 12h20"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></symbol>
-    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5"/><path d="M3 15a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3H3z"/><path d="M5 18v3M19 18v3"/></symbol>
-  </svg>
-
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <!-- ============ Navbar ============ -->
-  <header class="site-header" data-header>
-    <div class="container header__inner">
-      <a class="brand" href="#inicio" aria-label="Rancho La Chula, ir al inicio">
-        <span class="brand__mark" aria-hidden="true">
-          <svg class="icon"><use href="#i-arch"/></svg>
-        </span>
-        <span class="brand__name">Rancho La Chula</span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span class="sr-only" data-nav-toggle-label>Abrir menú</span>
-        <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
-      </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="Principal" data-nav data-open="false">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="#inicio">Inicio</a></li>
-          <li><a class="site-nav__link" href="#disponibilidad">Disponibilidad</a></li>
-          <li><a class="site-nav__link" href="#espacios">Espacios</a></li>
-          <li><a class="site-nav__link" href="#que-incluye">Qué incluye</a></li>
-        </ul>
-        <a class="btn btn--whatsapp" href="https://wa.me/522281276797" data-wa-link>
-          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-          Escribir por WhatsApp
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between gap-6">
+        <a href="#" class="flex items-center gap-2.5 text-light-on-surface">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">park</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Rancho La Chula</span>
         </a>
-      </nav>
-    </div>
-  </header>
 
-  <main id="contenido">
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8">
+          <a href="#" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5">Inicio</a>
+          <a href="#reservar" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Disponibilidad</a>
+          <a href="#espacios" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Espacios</a>
+          <a href="#incluye" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Qué incluye</a>
+          <a href="#galeria" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Galería</a>
+        </nav>
 
-    <!-- ============ Hero ============ -->
-    <section class="hero" id="inicio">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <p class="badge">Salón campestre para eventos · Hasta 400 personas</p>
-          <h1>Tu evento en Salón Campestre Rancho La Chula</h1>
-          <p class="lead">Bodas, XV años, bautizos y fiestas familiares rodeados de naturaleza, con espacio de sobra para tus invitados y tiempo para disfrutar sin prisas.</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#disponibilidad">Consultar disponibilidad</a>
-            <a class="btn btn--outline" href="#espacios">Conocer espacios</a>
-          </div>
-
-          <ul class="metrics" aria-label="Datos clave del salón">
-            <li class="metric card">
-              <span class="metric__value">400</span>
-              <span class="metric__label">Capacidad máxima</span>
-            </li>
-            <li class="metric card">
-              <span class="metric__value">8 hrs</span>
-              <span class="metric__label">Duración del evento</span>
-            </li>
-            <li class="metric card">
-              <span class="metric__value">3 hrs</span>
-              <span class="metric__label">Preparación previa</span>
-            </li>
-          </ul>
-        </div>
-
-        <figure class="hero__figure">
-          <div class="hero__frame arch">
-            <div class="photo photo--hero arch" data-photo>
-              <img src="assets/img/hero.jpg" alt="Andador, jardín y palapa de Rancho La Chula" width="920" height="1150" fetchpriority="high">
-            </div>
-          </div>
-          <figcaption>Andador, jardín y palapa de Rancho La Chula</figcaption>
-        </figure>
+        <a href="https://wa.me/522281276797?text=Hola%2C%20me%20interesa%20cotizar%20un%20evento%20en%20Rancho%20La%20Chula." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-secondary text-light-on-secondary px-6 py-3 font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Escribir por WhatsApp</span>
+        </a>
       </div>
-    </section>
+    </header>
 
-    <!-- ============ Disponibilidad ============ -->
-    <section class="section section--sand" id="disponibilidad" aria-labelledby="disp-title">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 id="disp-title">Revisa qué fechas están libres</h2>
-            <p class="section-intro">Elige un día disponible y te llevamos a la solicitud con la fecha ya capturada.</p>
+    <main class="flex-1">
+      <!-- Full-Bleed Hero Slideshow + Floating Reservation Card -->
+      <section class="relative min-h-[660px] lg:min-h-[700px] flex items-center overflow-hidden bg-light-on-surface">
+        <!-- Smooth Horizontal Sliding Ranch Background Photos -->
+        <!-- Para cambiar las fotos: sube tus imágenes a public/Imagenes/Hero/ (1.jpg, 2.jpg, 3.jpg, ...) y actualiza los src de abajo -->
+        <div id="hero-slides" class="absolute inset-0 overflow-hidden bg-light-on-surface">
+                    <div id="hero-track" class="hero-track flex h-full w-full" style="transform: translateX(0%);">
+            <img src="/Imagenes/Hero/1.jpeg" alt="Foto de Rancho La Chula" class="w-full h-full flex-shrink-0 object-cover">
+            <img src="/Imagenes/Hero/2.jpeg" alt="Foto de Rancho La Chula" class="w-full h-full flex-shrink-0 object-cover">
+            <img src="/Imagenes/Hero/3.jpeg" alt="Foto de Rancho La Chula" class="w-full h-full flex-shrink-0 object-cover">
+            <img src="/Imagenes/Hero/4.jpeg" alt="Foto de Rancho La Chula" class="w-full h-full flex-shrink-0 object-cover">
+            <img src="/Imagenes/Hero/1.jpeg" alt aria-hidden="true" class="w-full h-full flex-shrink-0 object-cover">
           </div>
         </div>
 
-        <div class="availability">
-          <div class="card cal" data-calendar>
-            <div class="cal__head">
-              <button class="icon-btn" type="button" data-cal-prev aria-label="Mes anterior">
-                <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
-              </button>
-              <h3 class="cal__title" data-cal-title aria-live="polite">Cargando…</h3>
-              <button class="icon-btn" type="button" data-cal-next aria-label="Mes siguiente">
-                <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
-              </button>
+        <!-- Editorial Gradient Scrim for Legibility -->
+        <div class="absolute inset-0 z-[3] bg-gradient-to-r from-black/75 via-black/45 to-black/25 pointer-events-none"></div>
+
+        <!-- Foreground Content Grid -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- Left Column: Headline & Slideshow Controls -->
+          <div class="lg:col-span-7 flex flex-col gap-6 text-white">
+            <div class="inline-flex items-center gap-2 self-start rounded-full bg-black/45 border border-white/25 backdrop-blur-sm px-4 py-1.5">
+              <span class="material-symbols-outlined text-label-lg text-white" aria-hidden="true">wb_sunny</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-white">· Salón campestre para eventos ·</span>
             </div>
 
-            <div class="cal__weekdays" aria-hidden="true" data-cal-weekdays></div>
-            <div class="cal__grid" role="group" aria-label="Días del mes" data-cal-grid aria-busy="true"></div>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-white text-balance drop-shadow-sm">
+              Salón Campestre Rancho La Chula
+            </h1>
 
-            <p class="cal__status" data-cal-status role="status">Cargando disponibilidad…</p>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-white/90 text-pretty max-w-xl">
+              Amplio jardín empastado, andador de piedra y palapa techada para bodas, XV años y celebraciones al aire libre.
+            </p>
+
+            <!-- Slide Caption + Controls -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <div class="inline-flex items-center gap-2 rounded-full bg-black/45 border border-white/25 backdrop-blur-sm px-3.5 py-2">
+                <button id="prev-slide-btn" type="button" aria-label="Foto anterior" class="w-7 h-7 rounded-full inline-flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+                </button>
+                <div class="flex items-center gap-1.5 px-1" id="slide-dots">
+                  <button type="button" data-slide="0" aria-label="Ver foto 1" class="slide-dot w-6 h-2 rounded-full bg-white transition-all duration-500"></button>
+                  <button type="button" data-slide="1" aria-label="Ver foto 2" class="slide-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-500"></button>
+                  <button type="button" data-slide="2" aria-label="Ver foto 3" class="slide-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-500"></button>
+                  <button type="button" data-slide="3" aria-label="Ver foto 4" class="slide-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-500"></button>
+                </div>
+                <button id="next-slide-btn" type="button" aria-label="Siguiente foto" class="w-7 h-7 rounded-full inline-flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+              <span id="slide-caption" data-design-text-token="label-sm" class="font-label text-label-sm text-white/90 transition-opacity duration-700">Jardín principal, andador de piedra y palapa</span>
+            </div>
           </div>
 
-          <aside class="card side-panel" aria-label="Resumen de fecha">
-            <h3>Tu fecha</h3>
-            <p class="side-panel__summary" data-cal-summary>Elige un día disponible en el calendario.</p>
-            <a class="btn btn--primary btn--block" href="#solicitud" data-cal-request hidden>Solicitar esta fecha</a>
+          <!-- Right Column: Floating White Reservation Card (Inspired by Reference) -->
+          <div class="lg:col-span-5 flex justify-end">
+            <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl overflow-hidden flex flex-col">
+              <div class="p-7 lg:p-8 flex flex-col gap-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-title-lg tracking-wide uppercase text-light-on-surface">
+                    Reserva hoy mismo
+                  </h2>
+                  <span id="hero-status-pill" data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">
+                    Disponible
+                  </span>
+                </div>
 
-            <ul class="legend" aria-label="Significado de los colores">
-              <li><span class="legend__swatch legend__swatch--available" aria-hidden="true"></span>Disponible</li>
-              <li><span class="legend__swatch legend__swatch--busy" aria-hidden="true">12</span>Ocupada</li>
-              <li><span class="legend__swatch legend__swatch--selected" aria-hidden="true"></span>Tu selección</li>
-            </ul>
+                <!-- Date Input -->
+                <div class="flex flex-col gap-1 border-b border-light-outline-variant pb-2">
+                  <label for="hero-date-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                    Fecha del evento
+                  </label>
+                  <input id="hero-date-input" type="date" value="2026-12-19" min="" class="w-full border-0 bg-transparent p-0 font-mono text-body-md text-light-on-surface tabular-nums focus:ring-0">
+                </div>
 
-            <p class="side-panel__note">Elegir una fecha no la aparta todavía: la confirmamos contigo por WhatsApp.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
+                <!-- Guest Capacity Select -->
+                <div class="flex flex-col gap-1 border-b border-light-outline-variant pb-2">
+                  <label for="hero-guests-select" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                    Número de invitados
+                  </label>
+                  <select id="hero-guests-select" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface focus:ring-0">
+                    <option value="100">100 invitados</option>
+                    <option value="150" selected> 150 invitados</option>
+                    <option value="100">200 invitados</option>
+                    <option value="250">250 nvitados </option>
+                    <option value="400">300 invitados </option>
+                    <option value="100">350 invitados</option>
+                    <option value="100">400 invitados</option>
+                    <option value="100">450 invitados</option>
+                    <option value="100">+500 invitados</option>
+                  </select>
+                </div>
 
-    <!-- ============ Espacios ============ -->
-    <section class="section" id="espacios" aria-labelledby="espacios-title">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 id="espacios-title">Espacios pensados para celebrar sin prisas</h2>
-            <p class="section-intro">Dos ambientes para adaptar el salón al tamaño y al estilo de tu evento.</p>
+                <!-- Included Schedule Summary -->
+                <div class="flex items-center justify-between gap-2 text-body-md font-body text-light-on-surface-variant pt-1">
+                  <span>Tiempo incluido</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8 hrs + 3 hrs prep.</span>
+                </div>
+
+                <a href="#reservar" class="self-start inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary hover:underline">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">calendar_month</span>
+                  <span>Ver calendario completo de disponibilidad</span>
+                </a>
+              </div>
+
+              <!-- Dark Bottom Action Bar (Matching Reference Card) -->
+              <a id="hero-whatsapp-cta" href="https://wa.me/522281276797?text=Hola%2C%20quiero%20consultar%20el%2019%20de%20diciembre%202026%20en%20Sal%C3%B3n%20Campestre%20Rancho%20La%20Chula%20para%20hasta%20150%20invitados%20(8%20hrs%20de%20evento%20%2B%203%20hrs%20de%20preparaci%C3%B3n)." target="_blank" rel="noopener noreferrer" class="w-full bg-light-on-surface text-light-surface hover:bg-light-primary transition-colors duration-state-change py-4 px-6 flex items-center justify-center gap-2 font-label text-label-lg tracking-wider uppercase">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span id="hero-cta-label">Consultar fecha</span>
+              </a>
+            </div>
           </div>
-          <a class="btn btn--outline" href="#disponibilidad">Ver disponibilidad</a>
-        </div>
 
-        <div class="spaces">
-          <article class="card space-card">
-            <div class="photo photo--palapa space-card__photo" data-photo>
-              <img src="assets/img/palapa.jpg" alt="Palapa de Rancho La Chula con mesas montadas" width="800" height="520" loading="lazy">
-              <span class="badge badge--green">Hasta 150 personas</span>
+        </div>
+      </section>
+
+      <!-- Espacios del Rancho -->
+      <section id="espacios" class="bg-light-surface-container-low border-y border-light-outline-variant py-14">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                Espacios pensados para celebrar sin prisas
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Cada rincón de nuestro salón campestre combina áreas verdes abiertas con la comodidad de una palapa cubierta.
+              </p>
             </div>
-            <div class="space-card__body">
-              <h3>Palapa</h3>
-              <p>Un espacio techado con ambiente rústico, ideal para comidas, convivios y celebraciones de tamaño medio, con sol o con lluvia.</p>
-            </div>
-          </article>
-
-          <article class="card space-card">
-            <div class="photo photo--jardin space-card__photo" data-photo>
-              <img src="assets/img/jardin.jpg" alt="Jardín de Rancho La Chula preparado para un evento" width="800" height="520" loading="lazy">
-              <span class="badge badge--green">Hasta 400 personas</span>
-            </div>
-            <div class="space-card__body">
-              <h3>Jardín</h3>
-              <p>Un área abierta y amplia para montar tu evento a tu gusto: desde la ceremonia hasta la pista de baile, con espacio para todos tus invitados.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Qué incluye ============ -->
-    <section class="section section--sand" id="que-incluye" aria-labelledby="incluye-title">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 id="incluye-title">Qué incluye tu evento</h2>
-            <p class="section-intro">Tiempo suficiente para montar, celebrar y recoger, y los servicios básicos resueltos.</p>
-          </div>
-        </div>
-
-        <div class="include-grid">
-          <article class="card hours">
-            <h3>Horarios</h3>
-            <div class="timeline" role="img" aria-label="3 horas de preparación previa y 8 horas de evento, 11 horas en total en el salón">
-              <span class="timeline__seg timeline__seg--prep" style="--w:3"></span>
-              <span class="timeline__seg timeline__seg--event" style="--w:8"></span>
-            </div>
-            <ul class="hours__list">
-              <li>
-                <span class="hours__value">3 hrs</span>
-                <span class="hours__text"><strong>Previas de preparación</strong>Para montaje, decoración y acomodo.</span>
-              </li>
-              <li>
-                <span class="hours__value">8 hrs</span>
-                <span class="hours__text"><strong>Continuas de evento</strong>Tu celebración de principio a fin.</span>
-              </li>
-              <li>
-                <span class="hours__value">11 hrs</span>
-                <span class="hours__text"><strong>Totales en el salón</strong>Preparación y evento, todo en un mismo día.</span>
-              </li>
-            </ul>
-          </article>
-
-          <div class="amenities">
-            <article class="card amenity">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg></span>
-              <div>
-                <h3>Estacionamiento privado</h3>
-                <p>Lugar para que tus invitados lleguen y estacionen sin complicaciones.</p>
-              </div>
-            </article>
-            <article class="card amenity">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
-              <div>
-                <h3>Área de cocina y barra</h3>
-                <p>Espacio dedicado para preparar y servir alimentos y bebidas.</p>
-              </div>
-            </article>
-            <article class="card amenity">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
-              <div>
-                <h3>Baños y limpieza</h3>
-                <p>Baños para tus invitados y un salón cuidado antes de tu evento.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <h3 class="subhead">Servicios adicionales incluidos</h3>
-        <div class="service-grid">
-          <article class="card service">
-            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg></span>
-            <h3>Canchas</h3>
-            <p>Canchas para que tus invitados jueguen y se diviertan durante el evento.</p>
-          </article>
-          <article class="card service">
-            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg></span>
-            <h3>Cocina con enfriador, hielera y estufa</h3>
-            <p>Para conservar bebidas frías y preparar tus alimentos en el lugar.</p>
-          </article>
-          <article class="card service">
-            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-sofa"/></svg></span>
-            <h3>Mobiliario base</h3>
-            <p>Lo esencial para montar tu evento y acomodar a tus invitados.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Galería ============ -->
-    <section class="section" id="galeria" aria-labelledby="galeria-title">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__text">
-            <h2 id="galeria-title">Conoce el rancho</h2>
-            <p class="section-intro">Toca una foto para verla más grande.</p>
-          </div>
-        </div>
-
-        <div class="gallery">
-          <button class="gallery__item photo photo--jardin" type="button" data-photo data-lightbox-item data-caption="Jardín">
-            <img src="assets/img/galeria-1.jpg" alt="Jardín de Rancho La Chula" loading="lazy">
-            <span class="gallery__cap">Jardín</span>
-          </button>
-          <button class="gallery__item photo photo--palapa" type="button" data-photo data-lightbox-item data-caption="Palapa">
-            <img src="assets/img/galeria-2.jpg" alt="Palapa de Rancho La Chula" loading="lazy">
-            <span class="gallery__cap">Palapa</span>
-          </button>
-          <button class="gallery__item photo photo--andador" type="button" data-photo data-lightbox-item data-caption="Andador">
-            <img src="assets/img/galeria-3.jpg" alt="Andador del rancho" loading="lazy">
-            <span class="gallery__cap">Andador</span>
-          </button>
-          <button class="gallery__item photo photo--montaje" type="button" data-photo data-lightbox-item data-caption="Montaje de mesas">
-            <img src="assets/img/galeria-4.jpg" alt="Mesas montadas para un evento" loading="lazy">
-            <span class="gallery__cap">Montaje de mesas</span>
-          </button>
-          <button class="gallery__item photo photo--canchas" type="button" data-photo data-lightbox-item data-caption="Canchas">
-            <img src="assets/img/galeria-5.jpg" alt="Canchas de Rancho La Chula" loading="lazy">
-            <span class="gallery__cap">Canchas</span>
-          </button>
-          <button class="gallery__item photo photo--cocina" type="button" data-photo data-lightbox-item data-caption="Cocina y barra">
-            <img src="assets/img/galeria-6.jpg" alt="Área de cocina y barra" loading="lazy">
-            <span class="gallery__cap">Cocina y barra</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Solicitud ============ -->
-    <section class="section section--sand" id="solicitud" aria-labelledby="solicitud-title">
-      <div class="container request">
-        <div class="request__intro">
-          <h2 id="solicitud-title">Cuéntanos de tu evento</h2>
-          <p class="section-intro">Déjanos tus datos y la fecha que te interesa. No mostramos precios en línea: tu cotización te llega directamente por WhatsApp.</p>
-
-          <ol class="steps" aria-label="Qué pasa después de enviar tu solicitud">
-            <li><span class="steps__n" aria-hidden="true">1</span>Envías tu solicitud con la fecha y el número de invitados.</li>
-            <li><span class="steps__n" aria-hidden="true">2</span>Confirmamos contigo la disponibilidad por WhatsApp.</li>
-            <li><span class="steps__n" aria-hidden="true">3</span>Te enviamos tu cotización y resolvemos tus dudas.</li>
-          </ol>
-        </div>
-
-        <div class="card request__card">
-          <form class="form" data-request-form novalidate>
-            <div class="form__grid">
-              <div class="field field--full">
-                <label for="f-name">Nombre</label>
-                <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
-                <p class="field__error" id="e-name" data-error-for="name"></p>
-              </div>
-
-              <div class="field">
-                <label for="f-phone">Teléfono o WhatsApp</label>
-                <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required aria-describedby="e-phone">
-                <p class="field__error" id="e-phone" data-error-for="phone"></p>
-              </div>
-
-              <div class="field">
-                <label for="f-email">Correo <span class="optional">(opcional)</span></label>
-                <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email">
-                <p class="field__error" id="e-email" data-error-for="email"></p>
-              </div>
-
-              <div class="field">
-                <label for="f-date">Fecha deseada</label>
-                <input class="field__input" id="f-date" name="date" type="date" required aria-describedby="e-date" data-date-input>
-                <p class="field__error" id="e-date" data-error-for="date"></p>
-              </div>
-
-              <div class="field">
-                <label for="f-guests">Cantidad aproximada de personas</label>
-                <input class="field__input" id="f-guests" name="guests" type="number" inputmode="numeric" min="1" max="400" required aria-describedby="e-guests h-guests">
-                <p class="field__hint" id="h-guests" data-guests-hint aria-live="polite"></p>
-                <p class="field__error" id="e-guests" data-error-for="guests"></p>
-              </div>
-
-              <div class="field field--full">
-                <label for="f-comments">Comentarios <span class="optional">(opcional)</span></label>
-                <textarea class="field__input" id="f-comments" name="comments" rows="4" maxlength="600" aria-describedby="e-comments"></textarea>
-                <p class="field__error" id="e-comments" data-error-for="comments"></p>
-              </div>
-
-              <!-- Campo trampa para bots: debe quedar vacío -->
-              <div class="hp" aria-hidden="true">
-                <label for="f-website">Sitio web</label>
-                <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-            </div>
-
-            <p class="form__status" data-form-status role="alert"></p>
-
-            <button class="btn btn--primary btn--block" type="submit" data-submit>Enviar solicitud</button>
-          </form>
-
-          <div class="form-result" data-form-result hidden tabindex="-1">
-            <span class="icon-chip icon-chip--green"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-            <h3 data-result-title>Tu solicitud está lista</h3>
-            <p data-result-text></p>
-            <a class="btn btn--whatsapp btn--block" href="https://wa.me/522281276797" target="_blank" rel="noopener" data-result-wa>
-              <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-              Continuar en WhatsApp
+            <a href="#reservar" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="self-start md:self-auto inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Ver disponibilidad</span>
             </a>
-            <button class="btn btn--ghost" type="button" data-result-reset>Enviar otra solicitud</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <!-- Feature Space 1: Palapa (7 cols) -->
+            <article class="md:col-span-7 h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+              <img src="/Imagenes/Gallery/Palapa.jpeg" alt="Palapa techada principal de Rancho La Chula" class="w-full h-72 object-cover">
+              <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Palapa</h3>
+                    <span data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-primary px-3 py-1 font-label text-label-sm">Hasta 150 personas</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Estructura amplia con piso firme, iluminación cálida y vista directa al jardín para montar banquete, pista de baile y mesa principal sin preocuparte por el clima.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature Space 2: Garden Lawn (5 cols) -->
+            <article class="md:col-span-5 h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJYNig5ZrK-AXEPnKyBAMLE6g-NinMSqCdOReB4OOhZRxfqic6GPI0IUO3oaw3SiE2mWA6PwB2fDC5KoFuuUkwvIm1OGw9JrQXJmyWFTNht3EPAaGfi_l9bdI05QxmDmVKI3tFZaU1_s_dZs6ycIKQYUl-F3K0g0q9xMwUuzjXu7rkINESljz-K6OnWeogJ79XOXD1q29bLs8EH7MJsGA71BunX4iDEpznjmBvRqwv9jfFIXIlDJlw3Rk" alt="Amplio jardín verde de Rancho La Chula con vista hacia la palapa" class="w-full h-72 object-cover">
+              <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Jardín</h3>
+                    <span data-design-text-token="label-sm" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm">Hasta 400 personas</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Prado verde conectado al andador de piedra, ideal para ceremonias civiles, coctel de bienvenida, inflables o carpa adicional.
+                  </p>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
+      </section>
+
+      <!-- Qué incluye + Horarios -->
+      <section id="incluye" class="max-w-7xl mx-auto px-6 lg:px-12 py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Timeline & Hours -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Horarios
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Tu evento incluye 8 horas continuas de celebración más 3 horas previas para que tu equipo de montaje y banquete acomoden todo con calma.
+            </p>
+
+            <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4 border-b border-light-outline-variant pb-3">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Preparación del evento</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">3 hrs previas</span>
+              </div>
+              <div class="flex items-center justify-between gap-4 border-b border-light-outline-variant pb-3">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Duración del evento</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">8 hrs continuas</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tiempo total en el salón</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">11 hrs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Included Amenities Grid -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_parking</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Estacionamiento privado</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Acceso controlado y espacio amplio dentro del rancho para los vehículos de tus invitados.</p>
+            </div>
+
+            <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Área de cocina y barra</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Espacio techado con tarjas, tomas de corriente y barra de servicio para tu banquete o catering.</p>
+            </div>
+
+            <div class="sm:col-span-2 h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-3">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cleaning_services</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Baños y limpieza</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sanitarios separados para damas y caballeros equipados durante todo el evento.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Galería -->
+      <section id="galeria" class="bg-light-surface border-t border-light-outline-variant py-14"><div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="flex flex-col gap-3 mb-8">
+          <p class="font-label text-label-lg text-light-primary uppercase tracking-wider">Galería</p>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Conoce el rancho
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+            Un vistazo a nuestros espacios, eventos y momentos en Rancho La Chula.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <figure class="group rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <img src="/Imagenes/Gallery/Evento.jpeg" alt="Evento en Rancho La Chula" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
+            <figcaption class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Evento</figcaption>
+          </figure>
+          <figure class="group rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <img src="/Imagenes/Gallery/Evento2.jpeg" alt="Montaje de evento en Rancho La Chula" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
+            <figcaption class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Montaje de evento</figcaption>
+          </figure>
+          <figure class="group rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <img src="/Imagenes/Gallery/Juegos.jpeg" alt="Área de juegos en Rancho La Chula" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
+            <figcaption class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Área de juegos</figcaption>
+          </figure>
+          <figure class="group rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <img src="/Imagenes/Gallery/Cancha.jpeg" alt="Cancha en Rancho La Chula" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
+            <figcaption class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Cancha</figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+            <video class="w-full h-64 object-cover bg-black" controls preload="metadata" playsinline>
+              <source src="/Imagenes/Gallery/VideoEvento%20(1).mp4" type="video/mp4">
+              Tu navegador no soporta video.
+            </video>
+            <figcaption class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Video del evento</figcaption>
+          </figure>
+          <figure class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest sm:col-span-2 lg:col-span-1">
+            <video class="w-full h-64 object-cover bg-black" controls preload="metadata" playsinline>
+              <source src="/Imagenes/Gallery/VideoEvento%20(2).mp4" type="video/mp4">
+              Tu navegador no soporta video.
+            </video>
+            <figcaption class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Ambiente en el rancho</figcaption>
+          </figure>
+        </div>
+              </div>
+      </section>
+      <!-- Ubicación / Mapa -->
+      <section id="ubicacion" class="bg-light-surface-container-low border-t border-light-outline-variant py-14">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="inline-flex items-center gap-2 self-start rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5">
+              <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cómo llegar</span>
+            </div>
+
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Ubicación de Rancho La Chula
+            </h2>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Consulta el mapa interactivo para trazar tu ruta y compartir la ubicación exacta con tus invitados y proveedores.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=19.50320208171532,-96.77547378939396" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+                <span data-design-text-token="label-lg">Abrir en Google Maps</span>
+              </a>
+
+              <a href="https://wa.me/522281276797?text=Hola%2C%20me%20pueden%20compartir%20la%20ubicaci%C3%B3n%20de%20Rancho%20La%20Chula%20por%20favor." target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
+                <span data-design-text-token="label-lg">Pedir ubicación</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest shadow-md">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3760.89385306464!2d-96.77547378939396!3d19.50320208171532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85db351761fc0b37%3A0xd6ad0e0509891c3b!2sRancho%20La%20Chula!5e0!3m2!1ses-419!2smx!4v1797126963336!5m2!1ses-419!2smx" title="Ubicación de Rancho La Chula en Google Maps" class="w-full h-[380px] lg:h-[420px] border-0 block" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">park</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Rancho La Chula</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">· Salón campestre para eventos</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#reservar" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Ver calendario</a>
+          <a href="#espacios" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Espacios</a>
+          <a href="#galeria" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Galería</a>
+          <a href="#ubicacion" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Ubicación</a>
+          <a href="https://wa.me/522281276797" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-secondary hover:underline">WhatsApp directo</a>
+        </div>
       </div>
-    </section>
-  </main>
+    </footer>
+  </div>
 
-  <!-- ============ Footer ============ -->
-  <footer class="site-footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <a class="brand" href="#inicio" aria-label="Rancho La Chula, ir al inicio">
-          <span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-arch"/></svg></span>
-          <span class="brand__name">Rancho La Chula</span>
-        </a>
-        <p>Salón campestre para eventos sociales. Hasta 400 personas.</p>
-      </div>
+  <!-- Hero Slideshow + Floating Card Script -->
+  <script>
+    (function () {
+      var captions = [
+        "Rancho La Chula",
+        "Espacios para tu evento",
+        "Jardín y palapa",
+        "Momentos en Rancho La Chula"
+      ];
+      var trackEl = document.getElementById("hero-track");
+      var dots = document.querySelectorAll(".slide-dot");
+      var captionEl = document.getElementById("slide-caption");
+      var totalRealSlides = captions.length;
+      var currentSlide = 0;
+      var isTransitioning = false;
 
-      <nav aria-label="Enlaces rápidos">
-        <ul class="footer__links">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#disponibilidad">Disponibilidad</a></li>
-          <li><a href="#espacios">Espacios</a></li>
-          <li><a href="#que-incluye">Qué incluye</a></li>
-          <li><a href="#galeria">Galería</a></li>
-          <li><a href="#solicitud">Solicitar fecha</a></li>
-        </ul>
-      </nav>
+      function updateDotsAndCaption(realIndex) {
+        dots.forEach(function (dot, i) {
+          if (i === realIndex) {
+            dot.className = "slide-dot w-6 h-2 rounded-full bg-white transition-all duration-500";
+          } else {
+            dot.className = "slide-dot w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-500";
+          }
+        });
+        if (captionEl) {
+          captionEl.classList.add("opacity-0");
+          setTimeout(function () {
+            captionEl.textContent = captions[realIndex];
+            captionEl.classList.remove("opacity-0");
+          }, 300);
+        }
+      }
 
-      <div class="footer__contact">
-        <a class="btn btn--whatsapp" href="https://wa.me/522281276797" data-wa-link>
-          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-          Escribir por WhatsApp
-        </a>
-        <p class="footer__phone" data-wa-display>228 127 6797</p>
-      </div>
-    </div>
-    <div class="container footer__legal">
-      <p>© <span data-year>2026</span> Rancho La Chula. Todos los derechos reservados.</p>
-    </div>
-  </footer>
+      function showSlide(targetIndex) {
+        if (isTransitioning) return;
 
-  <!-- ============ Visor de galería ============ -->
-  <dialog class="lightbox" data-lightbox aria-label="Visor de fotos">
-    <div class="lightbox__inner">
-      <button class="lightbox__close icon-btn" type="button" data-lightbox-close aria-label="Cerrar visor">
-        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-      <button class="lightbox__nav lightbox__nav--prev icon-btn" type="button" data-lightbox-prev aria-label="Foto anterior">
-        <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
-      </button>
-      <figure class="lightbox__figure">
-        <img src="" alt="" data-lightbox-img>
-        <figcaption data-lightbox-caption></figcaption>
-      </figure>
-      <button class="lightbox__nav lightbox__nav--next icon-btn" type="button" data-lightbox-next aria-label="Foto siguiente">
-        <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
-      </button>
-    </div>
-  </dialog>
+        // Handle backward wrap from 0 -> last slide smoothly
+        if (targetIndex < 0) {
+          isTransitioning = true;
+          trackEl.style.transition = "none";
+          trackEl.style.transform = "translateX(-" + (totalRealSlides * 100) + "%)";
+          trackEl.offsetHeight; // force reflow
+          trackEl.style.transition = "";
+          currentSlide = totalRealSlides - 1;
+          trackEl.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+          updateDotsAndCaption(currentSlide);
+          setTimeout(function () { isTransitioning = false; }, 1420);
+          return;
+        }
 
-</body>
-</html>
+        // Handle forward slide (including seamless wrap from last -> clone 0)
+        isTransitioning = true;
+        currentSlide = targetIndex;
+        trackEl.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+        updateDotsAndCaption(currentSlide % totalRealSlides);
+
+        setTimeout(function () {
+          if (currentSlide === totalRealSlides) {
+            trackEl.style.transition = "none";
+            currentSlide = 0;
+            trackEl.style.transform = "translateX(0%)";
+            trackEl.offsetHeight; // force reflow
+            trackEl.style.transition = "";
+          }
+          isTransitioning = false;
+        }, 1420);
+      }
+
+      var timer = setInterval(function () {
+        showSlide(currentSlide + 1);
+      }, 5500);
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(function () {
+          showSlide(currentSlide + 1);
+        }, 5500);
+      }
+
+      document.getElementById("prev-slide-btn").addEventListener("click", function () {
+        showSlide(currentSlide - 1);
+        resetTimer();
+      });
+
+      document.getElementById("next-slide-btn").addEventListener("click", function () {
+        showSlide(currentSlide + 1);
+        resetTimer();
+      });
+
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          showSlide(parseInt(dot.getAttribute("data-slide"), 10));
+          resetTimer();
+        });
+      });
+
+      // Floating Card Live Date + WhatsApp Link
+      var bookedByMonth = {
+        "2026-11": [5, 12, 13, 20, 25, 26, 31],
+        "2027-0": [1, 2, 9, 16, 23],
+        "2027-1": [6, 13, 14, 20, 27]
+      };
+      var shortMonths = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+      var weekdayNames = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+      var dateInput = document.getElementById("hero-date-input");
+      var guestsSelect = document.getElementById("hero-guests-select");
+      var statusPill = document.getElementById("hero-status-pill");
+      var ctaEl = document.getElementById("hero-whatsapp-cta");
+      var ctaLabel = document.getElementById("hero-cta-label");
+
+      // Bloquear fechas anteriores a hoy
+      (function setMinDate(){
+        var t = new Date();
+        var yyyy = t.getFullYear();
+        var mm = String(t.getMonth()+1).padStart(2,'0');
+        var dd = String(t.getDate()).padStart(2,'0');
+        var today = yyyy + '-' + mm + '-' + dd;
+        dateInput.min = today;
+        if (!dateInput.value || dateInput.value < today) dateInput.value = today;
+      })();
+
+      function updateHeroCard() {
+        if (!dateInput.value) return;
+        var parts = dateInput.value.split("-");
+        if (parts.length !== 3) return;
+        var year = parseInt(parts[0], 10);
+        var monthIndex = parseInt(parts[1], 10) - 1;
+        var day = parseInt(parts[2], 10);
+
+        var key = year + "-" + monthIndex;
+        var booked = bookedByMonth[key] || [];
+        var isBooked = booked.indexOf(day) !== -1;
+
+        var dateObj = new Date(year, monthIndex, day);
+        var formattedDate = weekdayNames[dateObj.getDay()] + " " + day + " " + shortMonths[monthIndex] + " " + year;
+        var guests = guestsSelect.value;
+
+        if (isBooked) {
+          statusPill.textContent = "Ocupada";
+          statusPill.className = "rounded-full bg-light-error-container text-light-on-error-container px-3 py-1 font-label text-label-sm";
+          ctaLabel.textContent = "Consultar fechas cercanas";
+        } else {
+          statusPill.textContent = "Disponible";
+          statusPill.className = "rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm";
+          ctaLabel.textContent = "Consultar fecha";
+        }
+
+        var msg = isBooked
+          ? "Hola, vi que el " + formattedDate + " está ocupado en Salón Campestre Rancho La Chula. ¿Tienen disponibilidad cercana para hasta " + guests + " invitados?"
+          : "Hola, quiero consultar el " + formattedDate + " en Salón Campestre Rancho La Chula para hasta " + guests + " invitados (8 hrs de evento + 3 hrs de preparación).";
+        ctaEl.href = "https://wa.me/522281276797?text=" + encodeURIComponent(msg);
+      }
+
+      dateInput.addEventListener("change", updateHeroCard);
+      guestsSelect.addEventListener("change", updateHeroCard);
+      updateHeroCard();
+    })();
+  </script>
+
+
+</body></html>

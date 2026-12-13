@@ -35,4 +35,14 @@ export const CONFIG = {
   messages: {
     generic: 'Hola, me gustaría consultar disponibilidad y cotización para un evento en Rancho La Chula.',
   },
+
+  // Fotos del hero (se muestran como fondo en carrusel).
+  // Sube tus imágenes a: public/images/hero/
+  // y agrega aquí sus rutas (relativas a public/).
+  heroImages: [
+    '/images/hero/1.jpg',
+    '/images/hero/2.jpg',
+    '/images/hero/3.jpg',
+    '/images/hero/4.jpg',
+  ],
 };
