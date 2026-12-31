@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Seguridad y Accesos — Admin Rancho La Chula</title>
+  <link rel="icon" type="image/png" href="/Imagenes/logoRC.png">
+  <link rel="apple-touch-icon" href="/Imagenes/logoRC.png">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
 globalThis.tailwind = globalThis.tailwind || {};

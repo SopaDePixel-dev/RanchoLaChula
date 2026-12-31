@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Panel de Administrador — Rancho La Chula</title>
+  <link rel="icon" type="image/png" href="/Imagenes/logoRC.png">
+  <link rel="apple-touch-icon" href="/Imagenes/logoRC.png">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -129,6 +131,10 @@ globalThis.tailwind.config = {
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <article class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 shadow-md flex flex-col gap-5">
+          <div class="inline-flex items-center gap-2 self-start rounded-full bg-light-surface-container-low border border-light-outline-variant/70 px-3 py-1">
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">info</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Referencia visual · Ejemplo tomado de otro panel (agenda de administración)</span>
+          </div>
           <header class="flex items-start justify-between gap-4">
             <div class="flex flex-col gap-1">
               <h2 class="font-headline text-headline-md text-light-on-surface">Agenda del rancho</h2>
@@ -138,10 +144,14 @@ globalThis.tailwind.config = {
           </header>
 
           <div class="flex items-center justify-between gap-2">
-            <span id="admin-month-label" class="font-title text-title-lg text-light-on-surface"></span>
+            <span id="admin-month-label" class="font-title text-title-lg text-light-on-surface">Diciembre 2026</span>
             <div class="flex items-center gap-2">
-              <button id="admin-prev-month" type="button" aria-label="Mes anterior" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span></button>
-              <button id="admin-next-month" type="button" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span></button>
+              <button id="admin-prev-month" type="button" aria-label="Mes anterior" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="admin-next-month" type="button" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
             </div>
           </div>
 
@@ -154,12 +164,13 @@ globalThis.tailwind.config = {
             <span class="font-label text-label-sm text-light-on-surface-variant py-1">Sáb</span>
             <span class="font-label text-label-sm text-light-on-surface-variant py-1">Dom</span>
           </div>
+
           <div id="admin-calendar-grid" class="grid grid-cols-7 gap-2"></div>
 
           <div class="flex flex-wrap items-center gap-4 text-label-sm font-label text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span> Disponible</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span> Libre</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-error inline-block"></span> Ocupado / Bloqueado</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary-container inline-block"></span> Seleccionado</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span> Seleccionado</span>
           </div>
 
           <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">

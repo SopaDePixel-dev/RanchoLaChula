@@ -1,190 +1,8 @@
-<!DOCTYPE html><html lang="es"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>Disponibilidad y Precios — Rancho La Chula</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'light-primary': '#882D15',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#A8442A',
-        'light-on-primary-container': '#FFD9CF',
-        'light-secondary': '#2D6953',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#B1F0D4',
-        'light-on-secondary-container': '#336F59',
-        'light-tertiary': '#005461',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#006E7F',
-        'light-on-tertiary-container': '#A3EDFF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FFF8F6',
-        'light-on-background': '#231917',
-        'light-surface': '#FFF8F6',
-        'light-surface-dim': '#EAD6D1',
-        'light-surface-bright': '#FFF8F6',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#FFF1ED',
-        'light-surface-container': '#FEE9E5',
-        'light-surface-container-high': '#F8E4DF',
-        'light-surface-container-highest': '#F2DED9',
-        'light-on-surface': '#231917',
-        'light-surface-variant': '#FADCD5',
-        'light-on-surface-variant': '#56423D',
-        'light-outline': '#8A726C',
-        'light-outline-variant': '#DDC0B9',
-        'light-inverse-surface': '#3A2E2B',
-        'light-inverse-on-surface': '#FFEDE9',
-        'light-inverse-primary': '#FFB4A2',
-        'light-shadow': '#000000',
-        'light-scrim': '#000000',
-        'dark-primary': '#FFB4A2',
-        'dark-on-primary': '#611200',
-        'dark-primary-container': '#A8442A',
-        'dark-on-primary-container': '#FFD9CF',
-        'dark-secondary': '#96D3B8',
-        'dark-on-secondary': '#003828',
-        'dark-secondary-container': '#0F513C',
-        'dark-on-secondary-container': '#85C2A7',
-        'dark-tertiary': '#82D2E5',
-        'dark-on-tertiary': '#00363F',
-        'dark-tertiary-container': '#006E7F',
-        'dark-on-tertiary-container': '#A3EDFF',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#1B110F',
-        'dark-on-background': '#F2DED9',
-        'dark-surface': '#1B110F',
-        'dark-surface-dim': '#1B110F',
-        'dark-surface-bright': '#433633',
-        'dark-surface-container-lowest': '#150C0A',
-        'dark-surface-container-low': '#231917',
-        'dark-surface-container': '#281D1A',
-        'dark-surface-container-high': '#332725',
-        'dark-surface-container-highest': '#3E322F',
-        'dark-on-surface': '#F2DED9',
-        'dark-surface-variant': '#56423D',
-        'dark-on-surface-variant': '#DDC0B9',
-        'dark-outline': '#A58B85',
-        'dark-outline-variant': '#56423D',
-        'dark-inverse-surface': '#F2DED9',
-        'dark-inverse-on-surface': '#3A2E2B',
-        'dark-inverse-primary': '#A13F25',
-        'dark-shadow': '#000000',
-        'dark-scrim': '#000000',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '20px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Poppins"', 'sans-serif'],
-        'body': ['"Poppins"', 'sans-serif'],
-        'label': ['"Poppins"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle; }
-      html { scroll-padding-top: 4rem; scroll-behavior: smooth; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col">
-    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-14 md:h-16 flex items-center justify-between gap-6">
-        <a href="/" class="inline-flex items-center gap-3">
-          <img src="/Imagenes/logoRC.png" alt="Rancho La Chula" class="h-[48px] md:h-[56px] w-auto">
-          <span class="font-label text-label-lg font-semibold text-light-on-surface">Rancho La Chula</span>
-        </a>
-        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8">
-          <a href="/" class="font-label text-label-lg text-light-on-surface-variant border-b-2 border-transparent pb-0.5 hover:text-light-primary transition-colors duration-150">Inicio</a>
-          <a href="/#espacios" class="font-label text-label-lg text-light-on-surface-variant border-b-2 border-transparent pb-0.5 hover:text-light-primary transition-colors duration-150">Espacios</a>
-          <a href="/#incluye" class="font-label text-label-lg text-light-on-surface-variant border-b-2 border-transparent pb-0.5 hover:text-light-primary transition-colors duration-150">Qué incluye</a>
-          <a href="/#galeria" class="font-label text-label-lg text-light-on-surface-variant border-b-2 border-transparent pb-0.5 hover:text-light-primary transition-colors duration-150">Galería</a>
-          <a href="/#ubicacion" class="font-label text-label-lg text-light-on-surface-variant border-b-2 border-transparent pb-0.5 hover:text-light-primary transition-colors duration-150">Ubicación</a>
-          <a href="/disponibilidad" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5">Disponibilidad</a>
-        </nav>
-        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
-          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-        </button>
-        <a href="https://wa.me/522281276797?text=Hola%2C%20me%20interesa%20consultar%20disponibilidad%20en%20Rancho%20La%20Chula." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-light-secondary text-light-on-secondary px-5 py-2.5 font-label text-label-lg shadow-sm transition-colors duration-150 hover:opacity-95">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-          <span>Escribir por WhatsApp</span>
-        </a>
-      </div>
-      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest">
-        <nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3" aria-label="Navegación móvil">
-          <a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Inicio</a>
-          <a href="/#espacios" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Espacios</a>
-          <a href="/#incluye" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Qué incluye</a>
-          <a href="/#galeria" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Galería</a>
-          <a href="/#ubicacion" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Ubicación</a>
-          <a href="/disponibilidad" class="font-label text-label-lg text-light-primary">Disponibilidad</a>
-          <a href="https://wa.me/522281276797?text=Hola%2C%20me%20interesa%20consultar%20disponibilidad%20en%20Rancho%20La%20Chula." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-secondary text-light-on-secondary px-5 py-2.5 font-label text-label-lg shadow-sm mt-2">WhatsApp</a>
-        </nav>
-      </div>
-    </header>
+@extends('layouts.public', ['activePage' => 'disponibilidad'])
 
-    <main class="flex-1">
+@section('title', 'Disponibilidad y precios | Rancho La Chula')
+
+@section('content')
       <section class="max-w-7xl mx-auto px-6 lg:px-12 py-10 lg:py-14 flex flex-col gap-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-light-outline-variant pb-6">
           <div class="flex flex-col gap-2 max-w-2xl">
@@ -200,73 +18,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5 flex flex-col gap-6">
-            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 lg:p-7 shadow-md flex flex-col gap-5">
-              <header class="flex items-start justify-between gap-4">
-                <div class="flex flex-col gap-1">
-                  <h2 class="font-headline text-[26px] leading-[32px] font-semibold text-light-on-surface">Elige tu fecha</h2>
-                  <p class="font-body text-[14px] leading-[22px] text-light-on-surface-variant">Usa el buscador o toca cualquier día en el calendario.</p>
-                </div>
-                <span class="material-symbols-outlined text-[26px] text-light-primary" aria-hidden="true">calendar_month</span>
-              </header>
+            <article class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/70 p-6 lg:p-7 flex flex-col gap-5">
+              <input id="date-search-input" type="hidden" value="2026-12-19">
 
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3.5">
-                <label for="date-search-input" class="font-label text-[14px] leading-[20px] font-semibold text-light-on-surface flex items-center gap-2">
-                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">event</span>
-                  <span>Buscar fecha</span>
-                </label>
-                <input id="date-search-input" type="date" value="2026-12-19" min="2026-12-01" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-mono text-[14px] leading-[20px] tabular-nums focus:border-light-primary focus:ring-light-primary">
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-1">
-                <span id="calendar-month-label" class="font-title text-[20px] leading-[28px] font-semibold text-light-on-surface">Diciembre 2026</span>
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <span id="calendar-month-label" class="font-headline text-headline-md text-light-on-surface">Diciembre 2026</span>
                 <div class="flex items-center gap-2">
-                  <button id="prev-month-btn" type="button" aria-label="Mes anterior" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+                  <button id="prev-month-btn" type="button" aria-label="Mes anterior" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
                   </button>
-                  <button id="next-month-btn" type="button" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                  <button id="next-month-btn" type="button" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface transition-colors duration-150 hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
                   </button>
                 </div>
               </div>
 
-              <div class="grid grid-cols-7 gap-2 text-center">
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant py-1">Lun</span>
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant py-1">Mar</span>
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant py-1">Mié</span>
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant py-1">Jue</span>
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant py-1">Vie</span>
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant py-1">Sáb</span>
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant py-1">Dom</span>
+              <div class="grid grid-cols-7 gap-1.5 text-center">
+                <span class="font-label text-label-sm text-light-on-surface-variant py-1">Lun</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant py-1">Mar</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant py-1">Mié</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant py-1">Jue</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant py-1">Vie</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant py-1">Sáb</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant py-1">Dom</span>
               </div>
 
-              <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+              <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
 
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
-                <div id="availability-badge" class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-4 py-1.5">
-                  <span id="availability-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
-                  <span id="availability-text" class="font-label text-[12px] leading-[16px] font-medium">Disponible</span>
+              <div class="flex flex-col gap-3 pt-3 border-t border-light-outline-variant/70">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div id="availability-badge" class="inline-flex items-center gap-2 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5">
+                    <span id="availability-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span id="availability-text" class="font-label text-label-sm">Disponible</span>
+                  </div>
+                  <div class="flex items-center gap-4 font-label text-label-sm text-light-on-surface-variant">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-secondary inline-block"></span>Disponible</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-outline inline-block"></span>Ocupada</span>
+                  </div>
                 </div>
-                <div class="flex items-center gap-4 text-[12px] font-label text-light-on-surface-variant">
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span> Libre</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant inline-block"></span> Ocupado</span>
-                </div>
+                <p id="calendar-status-hint" class="hidden font-label text-label-sm text-light-on-surface-variant"></p>
               </div>
             </article>
 
-            <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-3">
-              <span class="font-label text-[14px] leading-[20px] font-semibold text-light-on-surface">Tiempos incluidos en tu renta</span>
+            <div class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant/70 p-5 flex flex-col gap-3">
+              <span class="font-label text-label-sm text-light-on-surface">Tiempo incluido</span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-3.5 flex items-center justify-between gap-2">
+                <div class="rounded-xl border border-light-outline-variant/70 bg-light-surface-container-low p-3.5 flex items-center justify-between gap-2">
                   <div class="flex flex-col">
-                    <span class="font-label text-[14px] leading-[20px] font-semibold text-light-on-surface">Preparación</span>
-                    <span class="font-mono text-[12px] leading-[16px] text-light-on-surface-variant tabular-nums">3 horas previas</span>
+                    <span class="font-label text-label-sm text-light-on-surface">Preparación</span>
+                    <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">3 horas previas</span>
                   </div>
                   <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">inventory_2</span>
                 </div>
-                <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-3.5 flex items-center justify-between gap-2">
+                <div class="rounded-xl border border-light-outline-variant/70 bg-light-surface-container-low p-3.5 flex items-center justify-between gap-2">
                   <div class="flex flex-col">
-                    <span class="font-label text-[14px] leading-[20px] font-semibold text-light-on-surface">Evento</span>
-                    <span class="font-mono text-[12px] leading-[16px] text-light-on-surface-variant tabular-nums">8 horas de duración</span>
+                    <span class="font-label text-label-sm text-light-on-surface">Evento</span>
+                    <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">8 horas</span>
                   </div>
                   <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">schedule</span>
                 </div>
@@ -274,11 +81,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <article class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 lg:p-8 shadow-md flex flex-col gap-6">
+          <article class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 lg:p-8 shadow-sm flex flex-col gap-6">
             <header class="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
               <div class="flex flex-col gap-1">
-                <h2 class="font-headline text-[26px] leading-[32px] font-semibold text-light-on-surface">Configura tu evento</h2>
-                <p class="font-body text-[14px] leading-[22px] text-light-on-surface-variant">Completa tus datos y selecciona las opciones para habilitar tu cotización por WhatsApp.</p>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Datos para tu cotización</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Completa tus datos y las opciones del evento. Con eso preparamos tu cotización.</p>
               </div>
               <span class="material-symbols-outlined text-[26px] text-light-primary" aria-hidden="true">event_available</span>
             </header>
@@ -304,7 +111,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-2.5">
               <div class="flex items-center justify-between gap-2">
                 <label class="font-label text-[14px] leading-[20px] font-semibold text-light-on-surface">Número de invitados</label>
-                <span class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant">Palapa 150 · Jardín 400</span>
+                
               </div>
               <div id="guest-chips" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 <button type="button" data-guests="50" aria-pressed="false" class="guest-chip rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-3 py-2 font-label text-[12px] leading-[16px] font-medium transition-colors duration-150 hover:border-light-primary">50</button>
@@ -379,15 +186,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex items-center justify-between text-[14px] font-body text-light-on-surface-variant">
                 <span>Capacidad estimada</span>
-                <span id="summary-guests-label" class="font-mono text-[14px] leading-[20px] font-semibold text-light-on-surface tabular-nums">150 invitados</span>
+                <span id="summary-guests-label" class="font-mono text-[14px] leading-[20px] font-normal text-light-on-surface tabular-nums">150 invitados</span>
               </div>
               <div class="flex items-center justify-between text-[14px] font-body text-light-on-surface-variant">
                 <span>Tiempo extra</span>
-                <span id="summary-extra-time-label" class="font-mono text-[14px] leading-[20px] font-semibold text-light-on-surface tabular-nums">Sin tiempo extra</span>
+                <span id="summary-extra-time-label" class="font-mono text-[14px] leading-[20px] font-normal text-light-on-surface tabular-nums">Sin tiempo extra</span>
               </div>
               <div class="flex items-center justify-between gap-4 text-[14px] font-body text-light-on-surface-variant">
                 <span>Extras</span>
-                <span id="summary-extras-label" class="font-body text-[12px] leading-[16px] font-medium text-light-on-surface text-right">Ninguno seleccionado</span>
+                <span id="summary-extras-label" class="font-body text-[12px] leading-[16px] font-normal text-light-on-surface text-right">Ninguno seleccionado</span>
               </div>
             </div>
 
@@ -404,33 +211,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
         </div>
       </section>
-    </main>
+@endsection
 
-    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <img src="/Imagenes/logoRC.png" alt="Rancho La Chula" class="h-10 w-auto">
-          <span class="font-label text-label-lg font-semibold text-light-on-surface">Rancho La Chula</span>
-          <span class="font-body text-[14px] leading-[22px] text-light-on-surface-variant">· Salón campestre para eventos</span>
-        </div>
-        <div class="flex items-center gap-6">
-          <a href="/" class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant hover:text-light-primary">Inicio</a>
-          <a href="/#espacios" class="font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant hover:text-light-primary">Espacios</a>
-          <a href="https://www.facebook.com/profile.php?id=100071224131807&sk=photos" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Rancho La Chula" class="inline-flex items-center gap-2 font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant hover:text-light-primary transition-colors duration-150">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06Z"/></svg>
-            <span>Facebook</span>
-          </a>
-          <a href="https://wa.me/522281276797" target="_blank" rel="noopener noreferrer" class="font-label text-[12px] leading-[16px] font-medium text-light-secondary hover:underline">WhatsApp directo</a>
-        </div>
-      </div>
-      <div class="border-t border-light-outline-variant">
-        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-3 text-center">
-          <p class="font-label text-[12px] leading-[16px] text-light-on-surface-variant">© 2026 Rancho La Chula. Todos los derechos reservados.</p>
-        </div>
-      </div>
-    </footer>
-  </div>
-
+@push('scripts')
   <script>
     (function () {
       var fullMonths = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
@@ -489,6 +272,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var summaryExtraTimeEl = document.getElementById("summary-extra-time-label");
       var summaryExtrasEl = document.getElementById("summary-extras-label");
       var validationHintEl = document.getElementById("form-validation-hint");
+      var calendarStatusEl = document.getElementById("calendar-status-hint");
       var whatsappCtaEl = document.getElementById("whatsapp-cta");
       var whatsappLabelEl = document.getElementById("whatsapp-cta-label");
 
@@ -532,18 +316,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           btn.textContent = String(day);
           btn.setAttribute("data-day", String(day));
           if (isPast) {
-            btn.className = "h-10 rounded-full font-mono text-[14px] font-semibold tabular-nums bg-light-surface-container-low text-light-outline-variant cursor-not-allowed opacity-60";
+            btn.className = "h-10 rounded-full font-label text-[14px] leading-[20px] font-medium tabular-nums text-light-outline-variant/70 cursor-not-allowed";
             btn.disabled = true;
             btn.setAttribute("aria-disabled", "true");
           } else if (isSelected && isBooked) {
-            btn.className = "h-10 rounded-full font-mono text-[14px] font-semibold tabular-nums bg-light-error text-light-on-error shadow-sm transition-colors duration-150";
+            btn.className = "h-10 rounded-full font-label text-[14px] leading-[20px] font-medium tabular-nums bg-light-surface-container-high text-light-on-surface-variant ring-1 ring-light-outline-variant line-through decoration-light-outline";
           } else if (isBooked) {
-            btn.className = "h-10 rounded-full font-mono text-[14px] font-semibold tabular-nums bg-light-error-container text-light-on-error-container line-through hover:opacity-90 transition-colors duration-150";
+            btn.className = "h-10 rounded-full font-label text-[14px] leading-[20px] font-medium tabular-nums bg-light-surface-container-high/70 text-light-outline line-through decoration-light-outline/80 hover:bg-light-surface-container-high transition-colors duration-150";
             btn.title = "Fecha ocupada";
           } else if (isSelected) {
-            btn.className = "h-10 rounded-full font-mono text-[14px] font-semibold tabular-nums bg-light-primary text-light-on-primary shadow-sm transition-colors duration-150";
+            btn.className = "h-10 rounded-full font-label text-[14px] leading-[20px] font-medium tabular-nums bg-light-primary text-light-on-primary transition-colors duration-150";
           } else {
-            btn.className = "h-10 rounded-full font-mono text-[14px] font-semibold tabular-nums bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container transition-colors duration-150";
+            btn.className = "h-10 rounded-full font-label text-[14px] leading-[20px] font-medium tabular-nums text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-150";
           }
           if (!isPast) {
             btn.addEventListener("click", (function (d, bookedDay) { return function () {
@@ -551,14 +335,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               syncDateInput();
               renderCalendar();
               updateSummary();
-              if (bookedDay) {
-                validationHintEl.className = "font-label text-[12px] leading-[16px] font-medium text-light-error flex items-center gap-1.5";
-                validationHintEl.innerHTML = '<span class="material-symbols-outlined text-[14px] text-light-error" aria-hidden="true">event_busy</span><span>Lo sentimos, pero esta fecha está ocupada. Por favor elige otra fecha.</span>';
+              if (bookedDay && calendarStatusEl) {
+                calendarStatusEl.className = "font-label text-label-sm text-light-on-surface-variant";
+                calendarStatusEl.textContent = "Esa fecha ya está ocupada. Elige otro día para continuar.";
+                calendarStatusEl.classList.remove("hidden");
               }
             }; })(day, isBooked));
           }
           gridEl.appendChild(btn);
         }
+        updateMonthNav();
       }
 
       function validateForm() {
@@ -589,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           "- Nombre: " + (check.nameVal || ""),
           "- Correo: " + (check.emailVal || ""),
           "- Teléfono: " + (check.phoneVal || ""),
-          "- Invitados: " + (selectedGuests === "+500" ? "+500" : "Hasta " + selectedGuests),
+          "- Invitados: " + (selectedGuests === "+500" ? "+500" : selectedGuests),
           "- Duración base: 8 hrs de evento + 3 hrs de preparación",
           "- Tiempo extra: " + extraTimeText,
           "- Extras: " + (selectedExtras.length > 0 ? selectedExtras.join(", ") : "Ninguno")
@@ -598,20 +384,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         whatsappCtaEl.href = "https://wa.me/522281276797?text=" + encodeURIComponent(lines.join("\n"));
 
         if (isBooked) {
-          badgeEl.className = "inline-flex items-center gap-1.5 rounded-full bg-light-error-container text-light-on-error-container px-4 py-1.5";
+          badgeEl.className = "inline-flex items-center gap-2 rounded-full bg-light-surface-container-high text-light-on-surface-variant px-3 py-1.5";
           iconEl.textContent = "event_busy";
-          textEl.textContent = "Fecha ocupada - " + formattedDate;
+          textEl.textContent = "Fecha ocupada";
+          if (calendarStatusEl) {
+            calendarStatusEl.className = "font-label text-label-sm text-light-on-surface-variant";
+            calendarStatusEl.textContent = formattedDate + " no está disponible. Elige otra fecha.";
+            calendarStatusEl.classList.remove("hidden");
+          }
           whatsappCtaEl.setAttribute("aria-disabled", "true");
           whatsappCtaEl.classList.add("opacity-50", "pointer-events-none");
           whatsappLabelEl.textContent = "Fecha no disponible";
-          validationHintEl.className = "font-label text-[12px] leading-[16px] font-medium text-light-error flex items-center gap-1.5";
-          validationHintEl.innerHTML = '<span class="material-symbols-outlined text-[14px] text-light-error" aria-hidden="true">event_busy</span><span>Lo sentimos, pero esta fecha está ocupada. Por favor elige otra fecha.</span>';
+          validationHintEl.className = "font-label text-label-sm text-light-on-surface-variant flex items-center gap-1.5";
+          validationHintEl.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span><span>Selecciona una fecha disponible para continuar.</span>';
           return;
         }
 
-        badgeEl.className = "inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-4 py-1.5";
+        badgeEl.className = "inline-flex items-center gap-2 rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1.5";
         iconEl.textContent = "check_circle";
-        textEl.textContent = "Disponible - " + formattedDate;
+        textEl.textContent = "Disponible";
+        if (calendarStatusEl) {
+          calendarStatusEl.textContent = formattedDate;
+          calendarStatusEl.className = "font-label text-label-sm text-light-on-surface-variant";
+        }
 
         if (check.isValid) {
           whatsappCtaEl.setAttribute("target", "_blank");
@@ -620,16 +415,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           whatsappCtaEl.classList.remove("opacity-50", "pointer-events-none");
           whatsappLabelEl.textContent = "Enviar cotización por WhatsApp";
           if (!quoteSent) {
-            validationHintEl.className = "font-label text-[12px] leading-[16px] font-medium text-light-secondary flex items-center gap-1.5";
-            validationHintEl.innerHTML = '<span class="material-symbols-outlined text-[14px] text-light-secondary" aria-hidden="true">check_circle</span><span>Datos completos: ya puedes enviar tu cotización por WhatsApp.</span>';
+            validationHintEl.className = "font-label text-label-sm text-light-secondary flex items-center gap-1.5";
+            validationHintEl.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span>Datos completos. Ya puedes enviar tu cotización por WhatsApp.</span>';
           }
         } else {
           whatsappCtaEl.setAttribute("aria-disabled", "true");
           whatsappCtaEl.classList.add("opacity-50", "pointer-events-none");
           whatsappLabelEl.textContent = "Enviar cotización por WhatsApp";
           if (!quoteSent) {
-            validationHintEl.className = "font-label text-[12px] leading-[16px] font-medium text-light-on-surface-variant flex items-center gap-1.5";
-            validationHintEl.innerHTML = '<span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">info</span><span>Completa nombre, correo, teléfono y (si aplica) horas extra para habilitar el envío.</span>';
+            validationHintEl.className = "font-label text-label-sm text-light-on-surface-variant flex items-center gap-1.5";
+            validationHintEl.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span><span>Completa nombre, correo, teléfono y, si aplica, horas extra para habilitar el envío.</span>';
           }
         }
       }
@@ -759,6 +554,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       [clientNameEl, clientEmailEl, clientPhoneEl, eventNotesEl].forEach(function (el) { el.addEventListener('input', updateSummary); });
 
+      var prevMonthBtn = document.getElementById('prev-month-btn');
+      var nextMonthBtn = document.getElementById('next-month-btn');
+
+      function updateMonthNav() {
+        if (!prevMonthBtn) return;
+        var atCurrentMonth = (currentYear === today.getFullYear() && currentMonthIndex === today.getMonth());
+        prevMonthBtn.disabled = atCurrentMonth;
+        prevMonthBtn.classList.toggle('opacity-40', atCurrentMonth);
+        prevMonthBtn.classList.toggle('cursor-not-allowed', atCurrentMonth);
+      }
+
+      if (prevMonthBtn) prevMonthBtn.addEventListener('click', function () {
+        if (currentYear === today.getFullYear() && currentMonthIndex === today.getMonth()) return;
+        currentMonthIndex -= 1;
+        if (currentMonthIndex < 0) { currentMonthIndex = 11; currentYear -= 1; }
+        selectedDay = 1;
+        // si el mes mostrado es el actual, asegurar que el día no quede en pasado
+        if (currentYear === today.getFullYear() && currentMonthIndex === today.getMonth() && selectedDay < today.getDate()) {
+          selectedDay = today.getDate();
+        }
+        renderCalendar();
+        updateSummary();
+      });
+
+      if (nextMonthBtn) nextMonthBtn.addEventListener('click', function () {
+        currentMonthIndex += 1;
+        if (currentMonthIndex > 11) { currentMonthIndex = 0; currentYear += 1; }
+        selectedDay = 1;
+        renderCalendar();
+        updateSummary();
+      });
+
       dateInputEl.addEventListener('change', function () {
         var v = dateInputEl.value;
         if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
@@ -802,4 +629,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu.classList.add('hidden'); btn.setAttribute('aria-expanded','false'); }); });
     })();
   </script>
-</body></html>
+@endpush

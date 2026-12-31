@@ -383,13 +383,25 @@ Route::post('/admin/imagenes/subir', function (Request $request) {
         return redirect('/admin/login');
     }
     $data = $request->validate([
-        'destino' => ['required', 'string', 'in:Imagenes/Hero,Imagenes/Gallery,Imagenes'],
+        'destino' => ['required', 'string', 'in:Imagenes/Hero,Imagenes/Gallery,Imagenes,__portada__'],
         'imagenes' => ['required', 'array'],
         'imagenes.*' => ['file', 'max:20480', 'mimetypes:image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime'],
         'caption' => ['nullable', 'string', 'max:120'],
+        'portada_tipo' => ['nullable', 'string', 'in:palapa,jardin,juegos,banos,cocina,cancha'],
     ]);
 
-    $dir = public_path($data['destino']);
+    $destinoReal = $data['destino'] === '__portada__' ? 'Imagenes/Gallery' : $data['destino'];
+    $caption = trim((string) ($data['caption'] ?? ''));
+    $portadaTipo = $data['portada_tipo'] ?? null;
+
+    if ($data['destino'] === 'Imagenes/Gallery' && $caption === '') {
+        return back()->withErrors(['caption' => 'El pie de foto es obligatorio para galería.'])->withInput();
+    }
+    if ($data['destino'] === '__portada__' && !$portadaTipo) {
+        return back()->withErrors(['portada_tipo' => 'Selecciona a qué portada va la imagen.'])->withInput();
+    }
+
+    $dir = public_path($destinoReal);
     if (! is_dir($dir)) {
         mkdir($dir, 0755, true);
     }
@@ -408,17 +420,31 @@ Route::post('/admin/imagenes/subir', function (Request $request) {
             $i++;
         }
         $file->move($dir, $final);
-        $savedPaths[] = trim($data['destino'], '/') . '/' . $final;
+        $savedPaths[] = trim($destinoReal, '/') . '/' . $final;
     }
 
-    $caption = trim((string) ($data['caption'] ?? ''));
+    $settingsPath = storage_path('app/site-images.json');
+    $settings = file_exists($settingsPath) ? (json_decode(file_get_contents($settingsPath), true) ?: []) : [];
+
     if ($caption !== '' && count($savedPaths) > 0) {
-        $settingsPath = storage_path('app/site-images.json');
-        $settings = file_exists($settingsPath) ? (json_decode(file_get_contents($settingsPath), true) ?: []) : [];
         $settings['gallery_captions'] = $settings['gallery_captions'] ?? [];
         foreach ($savedPaths as $p) {
             $settings['gallery_captions'][$p] = $caption;
         }
+    }
+
+    if ($portadaTipo && count($savedPaths) > 0) {
+        $firstImage = null;
+        foreach ($savedPaths as $p) {
+            $ext = strtolower(pathinfo($p, PATHINFO_EXTENSION));
+            if (in_array($ext, ['jpg','jpeg','png','webp','gif'], true)) { $firstImage = $p; break; }
+        }
+        if ($firstImage) {
+            $settings[$portadaTipo] = '/' . ltrim($firstImage, '/');
+        }
+    }
+
+    if (($caption !== '' && count($savedPaths) > 0) || ($portadaTipo && count($savedPaths) > 0)) {
         file_put_contents($settingsPath, json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
     }
 
